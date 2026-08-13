@@ -1,0 +1,422 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #87ceeb, #66a6ff);
+    /* Azul céu com um toque de azul mais escuro */
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 3px solid #ffeb3b;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+    color: #222;
+    font-size: 2.5rem;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.duelo {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    padding: 30px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.duelo-title {
+    font-size: 2.2rem;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.duelo-detalhe {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+.cards-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    /* Espaço maior entre os cards */
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    /* Adicionado espaço abaixo dos cards para os botões */
+}
+
+.card {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    width: 300px;
+    /* Largura fixa para os cards */
+    height: 450px;
+    /* Altura fixa para todos os cards */
+    perspective: 1000px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    /* Adicionado para centralizar o conteúdo */
+    flex-direction: column;
+    /* Conteúdo em coluna */
+    justify-content: space-between;
+    /* Distribui o espaço */
+    overflow: hidden;
+    /* Garante que nada transborde */
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background: linear-gradient(to bottom, #f8f8f8, #e0e0e0);
+    color: #333;
+}
+
+.card-front img {
+    max-width: 100%;
+    max-height: 60%;
+    /* Ajustado para deixar espaço para o texto */
+    object-fit: contain;
+    /* Garante que a imagem se ajuste sem cortar */
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-front h2 {
+    font-size: 1.8rem;
+    margin: 10px 0 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-front p {
+    font-style: italic;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.card-back {
+    background: linear-gradient(to top, #f0f0f0, #ffffff);
+    color: #333;
+    transform: rotateY(180deg);
+    text-align: left;
+}
+
+.card-back h3 {
+    font-size: 1.4rem;
+    color: #970000;
+    border-bottom: 2px solid #970000;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.card-back ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.card-back ul li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    position: relative;
+    padding-left: 20px;
+}
+
+.card-back ul li::before {
+    content: '•';
+    color: #970000;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+
+/* --- CSS para a Área de Votação (Dois Botões) --- */
+
+.voto-area {
+    margin-top: 30px;
+    display: flex;
+    /* Transforma a área em um container flexível */
+    justify-content: center;
+    /* Centraliza os botões no meio */
+    gap: 20px;
+    /* Espaçamento entre os dois botões */
+    flex-wrap: wrap;
+    /* Garante que os botões quebrem a linha em telas pequenas */
+}
+
+/* Estilo Base dos Botões de Voto */
+.btn-voto {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease-in-out;
+    flex-grow: 1;
+    /* Permite que o botão ocupe mais espaço (Limitado pelo max-width) */
+    max-width: 200px;
+    /* Limite para não ficar muito largo */
+}
+
+/* Estilo do Botão 1 (Personagens do lado esquerdo) */
+.btn-voto.time-azul {
+    background: #66a6ff;
+    /* Cor primária do gradiente do body */
+    color: #fff;
+    border-color: #3f51b5;
+}
+
+.btn-voto.time-azul:hover {
+    background: #4a8dfc;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Estilo do Botão 2 (Personagens do lado direito) */
+.btn-voto.time-amarelo {
+    background: #ffeb3b;
+    /* Amarelo de destaque */
+    color: #222;
+    border-color: #fbc02d;
+}
+
+.btn-voto.time-amarelo:hover {
+    background: #ffd700;
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-voto:active {
+    transform: translateY(0);
+}
+
+footer {
+    background: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 3px solid #ffeb3b;
+}
+
+/* Responsividade Geral */
+@media (max-width: 992px) {
+    .duelo-title {
+        font-size: 1.8rem;
+    }
+
+    .card {
+        width: 280px;
+        height: 420px;
+    }
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .duelo-title {
+        font-size: 1.6rem;
+    }
+
+    .duelo-detalhe {
+        font-size: 0.9rem;
+    }
+
+    .cards-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .card {
+        width: 90%;
+        /* Ocupa quase a largura total em mobile */
+        max-width: 350px;
+        /* Limite para não ficar muito largo em tablets */
+        height: 400px;
+        /* Ajuste a altura para mobile */
+    }
+
+    .voto-area {
+        flex-direction: column;
+        /* Empilha os botões verticalmente */
+        gap: 15px;
+    }
+
+    .btn-voto {
+        max-width: 90%;
+        /* Ocupa a largura total em mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .duelo {
+        padding: 20px;
+    }
+
+    .card-front h2 {
+        font-size: 1.6rem;
+    }
+
+    .card-back h3 {
+        font-size: 1.2rem;
+    }
+
+    .card-back ul li {
+        font-size: 0.9rem;
+    }
+}
+
+/* --- HEADER E NAVEGAÇÃO APRIMORADOS --- */
+
+/* --- HEADER E NAVEGAÇÃO CENTRALIZADOS --- */
+
+header {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 15px 0;
+    text-align: center;
+    border-bottom: 5px solid #ffeb3b;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    margin-bottom: 30px;
+}
+
+/* O container principal do header */
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    /* Coloca os itens um abaixo do outro */
+    align-items: center;
+    /* Centraliza Título e NAV horizontalmente */
+    gap: 15px;
+    /* Espaço entre o Título e o NAV */
+}
+
+header h1 {
+    margin: 0;
+    color: #222;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* Adicionado text-align: center; para garantir em qualquer caso */
+    text-align: center;
+}
+
+header p {
+    display: none;
+}
+
+/* Estilo para a Navegação (NAV) */
+header nav {
+    /* É crucial que não haja margin: auto aqui para manter a centralização do pai */
+    margin: 0;
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    /* CHAVE: Centraliza os botões dentro do NAV */
+    gap: 15px;
+    /* Espaço entre os blocos */
+    /* Garante que os botões quebrem a linha no mobile de forma centralizada */
+    flex-wrap: wrap;
+}
+
+/* Estilos dos botões (inalterados, apenas para referência) */
+header nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    display: inline-block;
+    background: #66a6ff;
+    border: 2px solid #3f51b5;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+header nav ul li a:hover,
+header nav ul li a.active {
+    color: #222;
+    background: #ffeb3b;
+    border-color: #fbc02d;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(-3px) scale(1.02);
+}
